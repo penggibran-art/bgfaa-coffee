@@ -1,0 +1,347 @@
+/* BGFAA Coffee — Pesan dari Meja
+   Palet dari logo: krem #FDF3E3, hitam #1A1A1A, oranye-merah #E4572E */
+
+:root {
+  --cream: #fdf3e3;
+  --cream-dark: #f7e8cf;
+  --ink: #1a1a1a;
+  --accent: #e4572e;
+  --accent-dark: #c7431f;
+  --ok: #1e8e4f;
+  --card: #fffdf8;
+  --line: #e8d9bd;
+  --muted: #7a6a52;
+  --radius: 16px;
+  --shadow: 0 6px 24px rgba(26, 26, 26, 0.1);
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  padding-bottom: 96px; /* ruang untuk bar keranjang */
+}
+
+.hidden { display: none !important; }
+
+button { font-family: inherit; cursor: pointer; }
+input, select { font-family: inherit; font-size: 1rem; }
+
+/* ---------- Banner demo ---------- */
+.demo-banner {
+  background: #fff3cd;
+  color: #664d03;
+  border-bottom: 2px solid #ffecb5;
+  padding: 10px 16px;
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+/* ---------- Topbar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 10px 16px;
+  background: var(--cream);
+  border-bottom: 2px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 8px; background: none; border: none; padding: 0; }
+.brand-logo { width: 34px; height: 34px; }
+.brand-name { font-weight: 800; font-size: 1.12rem; letter-spacing: 0.02em; }
+.topnav { display: flex; gap: 6px; }
+.nav-btn {
+  border: 2px solid var(--ink); background: transparent; color: var(--ink);
+  border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 0.9rem;
+}
+.nav-btn.active { background: var(--ink); color: var(--cream); }
+
+main { max-width: 1080px; margin: 0 auto; padding: 16px; }
+
+/* ---------- Tombol umum ---------- */
+.btn {
+  border: none; border-radius: 12px; padding: 12px 18px;
+  font-weight: 700; font-size: 1rem; display: inline-block; text-align: center;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:active { background: var(--accent-dark); }
+.btn-dark { background: var(--ink); color: var(--cream); }
+.btn-ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); }
+.btn-block { display: block; width: 100%; margin-top: 10px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.link-btn { background: none; border: none; color: var(--accent-dark); font-weight: 700; text-decoration: underline; padding: 4px; }
+
+/* ---------- Halaman selamat datang ---------- */
+.welcome-card {
+  background: var(--card); border: 2px solid var(--line); border-radius: 24px;
+  box-shadow: var(--shadow); padding: 32px 22px; text-align: center;
+  max-width: 520px; margin: 12px auto;
+}
+.welcome-logo { width: 96px; height: 96px; }
+.welcome-logo.small { width: 56px; height: 56px; }
+.welcome-eyebrow { margin: 10px 0 0; color: var(--muted); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.82rem; }
+.welcome-name { margin: 4px 0; font-size: 2rem; font-weight: 800; letter-spacing: 0.03em; }
+.welcome-tagline { margin: 4px auto 18px; color: var(--muted); font-style: italic; max-width: 380px; }
+.table-chip {
+  display: inline-block; background: var(--cream-dark); border: 2px dashed var(--accent);
+  color: var(--ink); padding: 8px 18px; border-radius: 999px; font-size: 1rem; margin-bottom: 16px;
+}
+.order-card {
+  display: block; width: 100%; text-align: left; position: relative;
+  background: var(--accent); color: #fff; border: none; border-radius: 20px;
+  padding: 22px; box-shadow: var(--shadow);
+}
+.order-card-title { display: block; font-size: 1.55rem; font-weight: 800; }
+.order-card-sub { display: block; opacity: 0.92; margin-top: 4px; }
+.order-card-arrow { position: absolute; right: 22px; top: 50%; transform: translateY(-50%); font-size: 1.8rem; font-weight: 800; }
+.steps-hint { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 16px 0 6px; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.pick-label { font-weight: 700; margin: 6px 0 12px; }
+.table-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+.table-btn {
+  padding: 14px 0; border-radius: 12px; border: 2px solid var(--ink);
+  background: var(--card); font-weight: 800; font-size: 1.05rem;
+}
+.table-btn:active { background: var(--ink); color: var(--cream); }
+.scan-area { margin-top: 14px; }
+.scan-area video { width: 100%; border-radius: 14px; border: 2px solid var(--ink); background: #000; }
+.scan-hint { color: var(--muted); font-size: 0.9rem; }
+
+/* ---------- Menu pelanggan ---------- */
+.menu-head h2 { margin: 4px 0; font-size: 1.5rem; }
+.menu-shop { color: var(--accent-dark); }
+.menu-sub { margin: 0; color: var(--muted); }
+.cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+.cat-tab {
+  border: 2px solid var(--ink); background: var(--card); border-radius: 999px;
+  padding: 7px 16px; font-weight: 700;
+}
+.cat-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.menu-card {
+  background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.menu-tile {
+  height: 92px; display: flex; align-items: center; justify-content: center;
+  font-size: 2rem; font-weight: 800; color: rgba(255,255,255,0.92); letter-spacing: 0.04em;
+}
+.tile-Kopi { background: linear-gradient(135deg, #6f4e37, #3e2a1e); }
+.tile-Non-Kopi { background: linear-gradient(135deg, #e4572e, #f2a03d); }
+.tile-Makanan { background: linear-gradient(135deg, #b3391f, #e4572e); }
+.tile-Cemilan { background: linear-gradient(135deg, #d9a441, #b97e1e); }
+.tile-lain { background: linear-gradient(135deg, #888, #555); }
+.menu-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.menu-name { font-weight: 800; font-size: 1.02rem; }
+.menu-desc { color: var(--muted); font-size: 0.86rem; flex: 1; }
+.menu-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.menu-price { font-weight: 800; color: var(--accent-dark); }
+.add-btn { background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 9px 16px; font-weight: 800; }
+.qty-stepper { display: flex; align-items: center; gap: 10px; }
+.qty-stepper button {
+  width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--ink);
+  background: var(--card); font-weight: 800; font-size: 1.05rem; line-height: 1;
+}
+.qty-stepper .qty { font-weight: 800; min-width: 18px; text-align: center; }
+.soldout-badge { background: var(--ink); color: var(--cream); border-radius: 8px; padding: 6px 12px; font-weight: 700; font-size: 0.85rem; }
+.menu-empty { text-align: center; color: var(--muted); padding: 32px 0; }
+
+/* ---------- Bar & modal keranjang ---------- */
+.cart-bar {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; z-index: 45;
+  width: min(560px, calc(100% - 24px));
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  background: var(--ink); color: var(--cream); border: none; border-radius: 16px;
+  padding: 14px 18px; font-weight: 700; box-shadow: var(--shadow);
+}
+.cart-bar-cta { color: #ffb59d; }
+.modal {
+  position: fixed; inset: 0; z-index: 60; background: rgba(26,26,26,0.55);
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.modal-box {
+  background: var(--card); width: min(560px, 100%); max-height: 88vh; overflow-y: auto;
+  border-radius: 20px 20px 0 0; padding: 18px;
+}
+@media (min-width: 640px) { .modal { align-items: center; } .modal-box { border-radius: 20px; } }
+.modal-head { display: flex; justify-content: space-between; align-items: center; }
+.modal-head h3 { margin: 0; }
+.modal-close { background: none; border: none; font-size: 1.2rem; }
+.cart-items { display: flex; flex-direction: column; gap: 12px; margin: 14px 0; }
+.cart-item { border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.cart-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.cart-item-name { font-weight: 700; }
+.cart-note { width: 100%; margin-top: 8px; border: 1.5px solid var(--line); border-radius: 8px; padding: 7px 9px; font-size: 0.9rem; }
+.cust-name-label { display: block; font-weight: 600; font-size: 0.92rem; margin: 10px 0; }
+.cust-name-label input { width: 100%; margin-top: 6px; border: 1.5px solid var(--line); border-radius: 8px; padding: 9px; }
+.cart-total-row { display: flex; justify-content: space-between; font-size: 1.1rem; border-top: 2px dashed var(--line); padding-top: 12px; }
+.cart-empty { text-align: center; color: var(--muted); padding: 18px 0; }
+
+/* ---------- Pembayaran ---------- */
+.pay-card {
+  background: var(--card); border: 2px solid var(--line); border-radius: 24px;
+  box-shadow: var(--shadow); padding: 26px 22px; text-align: center;
+  max-width: 480px; margin: 12px auto;
+}
+.sim-badge {
+  display: inline-block; background: #fff3cd; color: #664d03; border: 1.5px solid #ffecb5;
+  font-weight: 800; font-size: 0.78rem; padding: 5px 12px; border-radius: 999px; letter-spacing: 0.04em;
+}
+.pay-amount { font-size: 2rem; font-weight: 800; margin: 10px 0 2px; color: var(--accent-dark); }
+.pay-code { color: var(--muted); margin: 0 0 16px; }
+.qris-box { border: 2.5px solid var(--ink); border-radius: 16px; padding: 14px; background: #fff; }
+.qris-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; font-weight: 700; color: #555; letter-spacing: 0.05em; }
+.qris-logo { color: #d42b1e; font-size: 1.25rem; font-weight: 800; font-style: italic; }
+#qris-canvas-wrap { display: flex; justify-content: center; padding: 10px 0 4px; }
+#qris-canvas-wrap canvas, #qris-canvas-wrap img { width: 230px; height: 230px; image-rendering: pixelated; }
+.qris-merchant { font-weight: 800; margin: 4px 0 0; letter-spacing: 0.05em; }
+.pay-timer { font-size: 1.05rem; }
+.pay-timer strong { color: var(--accent-dark); }
+.pay-note { color: var(--muted); font-size: 0.82rem; margin-top: 14px; }
+
+/* ---------- Berhasil & struk ---------- */
+.success-card {
+  background: var(--card); border: 2px solid var(--line); border-radius: 24px;
+  box-shadow: var(--shadow); padding: 26px 22px; text-align: center;
+  max-width: 480px; margin: 12px auto;
+}
+.success-icon {
+  width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 50%;
+  background: var(--ok); color: #fff; font-size: 2rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.receipt-slot { display: flex; justify-content: center; margin: 16px 0; }
+.receipt {
+  background: #fff; color: #111; width: 300px; max-width: 100%;
+  font-family: "Courier New", ui-monospace, monospace; font-size: 12.5px; line-height: 1.5;
+  border: 1.5px dashed #bbb; padding: 14px 14px 18px; text-align: left;
+}
+.receipt .r-head { text-align: center; }
+.receipt .r-shop { font-weight: 700; font-size: 15px; letter-spacing: 0.04em; }
+.receipt .r-tag { font-size: 11px; }
+.receipt .r-line { border-top: 1.5px dashed #999; margin: 8px 0; }
+.receipt .r-row { display: flex; justify-content: space-between; gap: 8px; }
+.receipt .r-item-name { font-weight: 700; }
+.receipt .r-note { font-size: 11px; color: #444; padding-left: 10px; }
+.receipt .r-total { font-weight: 700; font-size: 14px; }
+.receipt .r-foot { text-align: center; font-size: 11px; }
+
+/* ---------- Login staf ---------- */
+.login-card {
+  background: var(--card); border: 2px solid var(--line); border-radius: 24px;
+  box-shadow: var(--shadow); padding: 28px 22px; text-align: center;
+  max-width: 420px; margin: 24px auto;
+}
+.login-card form { text-align: left; display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.login-card label { font-weight: 600; font-size: 0.92rem; display: block; }
+.login-card input {
+  width: 100%; margin-top: 6px; border: 1.5px solid var(--line);
+  border-radius: 10px; padding: 11px; background: #fff;
+}
+.login-sub { color: var(--muted); }
+.form-error { color: #b3261e; font-weight: 600; margin: 0; }
+.form-ok { color: var(--ok); font-weight: 700; margin: 8px 0 0; }
+
+/* ---------- Kasir & Admin ---------- */
+.staff-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.staff-bar h2 { margin: 2px 0; }
+.staff-sub { margin: 0; color: var(--muted); }
+.staff-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.staff-actions .btn { padding: 9px 14px; font-size: 0.92rem; }
+.order-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 18px; }
+.col-title { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 12px; color: #fff; margin: 0 0 10px; font-size: 1rem; }
+.col-baru { background: var(--accent); }
+.col-dibuat { background: #b97e1e; }
+.col-selesai { background: var(--ok); }
+.col-count { background: rgba(255,255,255,0.25); border-radius: 999px; padding: 1px 10px; }
+.order-list { display: flex; flex-direction: column; gap: 12px; min-height: 60px; }
+.order-card-staff {
+  background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px;
+}
+.order-card-staff.fresh { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(228,87,46,0.25); }
+.oc-head { display: flex; justify-content: space-between; font-weight: 800; }
+.oc-meta { color: var(--muted); font-size: 0.85rem; margin: 2px 0 8px; }
+.oc-items { font-size: 0.92rem; margin: 0 0 8px; padding-left: 18px; }
+.oc-total { font-weight: 800; color: var(--accent-dark); }
+.oc-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.oc-actions .btn { padding: 8px 12px; font-size: 0.88rem; }
+.list-empty { color: var(--muted); text-align: center; padding: 14px 0; font-size: 0.92rem; }
+
+.admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 14px; }
+.admin-tab { border: 2px solid var(--ink); background: var(--card); border-radius: 999px; padding: 8px 16px; font-weight: 700; }
+.admin-tab.active { background: var(--ink); color: var(--cream); }
+.admin-panel { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 18px; }
+.panel-note { color: var(--muted); margin-top: 0; }
+.menu-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; align-items: end; margin-bottom: 18px; }
+.menu-form label, .settings-form label { font-weight: 600; font-size: 0.9rem; display: block; }
+.menu-form input, .menu-form select, .settings-form input {
+  width: 100%; margin-top: 6px; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px; background: #fff;
+}
+.admin-menu-list { display: flex; flex-direction: column; gap: 8px; }
+.admin-menu-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; flex-wrap: wrap;
+}
+.admin-menu-row .am-info { flex: 1; min-width: 180px; }
+.admin-menu-row .am-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.admin-menu-row .btn { padding: 7px 11px; font-size: 0.85rem; }
+.badge-habis { background: var(--ink); color: var(--cream); font-size: 0.72rem; border-radius: 6px; padding: 2px 7px; font-weight: 700; }
+.settings-form { display: flex; flex-direction: column; gap: 12px; max-width: 460px; }
+.qr-gen-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.qr-gen-row input { flex: 1; min-width: 240px; border: 1.5px solid var(--line); border-radius: 10px; padding: 11px; }
+.qr-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+.qr-card {
+  border: 2px solid var(--ink); border-radius: 14px; background: #fff; padding: 14px;
+  text-align: center; page-break-inside: avoid;
+}
+.qr-card .qc-logo { width: 40px; height: 40px; }
+.qr-card .qc-shop { font-weight: 800; margin: 4px 0 0; }
+.qr-card .qc-table { font-weight: 800; font-size: 1.2rem; color: var(--accent-dark); margin: 2px 0; }
+.qr-card .qc-qr { display: flex; justify-content: center; margin: 8px 0; }
+.qr-card .qc-qr canvas, .qr-card .qc-qr img { width: 140px; height: 140px; image-rendering: pixelated; }
+.qr-card .qc-url { font-size: 0.62rem; color: #666; word-break: break-all; }
+.qr-card .qc-tag { font-size: 0.68rem; color: #666; font-style: italic; }
+
+/* ---------- Pop-up pesanan baru & toast ---------- */
+.new-order-popup {
+  position: fixed; z-index: 80; left: 50%; top: 18px; transform: translateX(-50%);
+  width: min(440px, calc(100% - 24px));
+  background: var(--card); border: 3.5px solid var(--accent); border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(26,26,26,0.35); padding: 16px;
+  animation: nop-pulse 0.9s ease-in-out infinite alternate;
+}
+@keyframes nop-pulse {
+  from { box-shadow: 0 18px 50px rgba(228,87,46,0.25); }
+  to   { box-shadow: 0 18px 60px rgba(228,87,46,0.6); }
+}
+.nop-head { font-weight: 800; font-size: 1.15rem; color: var(--accent-dark); text-align: center; }
+.nop-body { text-align: center; margin: 8px 0 4px; font-size: 1.02rem; }
+.toast-stack { position: fixed; right: 14px; bottom: 14px; z-index: 79; display: flex; flex-direction: column; gap: 8px; }
+.toast {
+  background: var(--ink); color: var(--cream); border-radius: 12px; padding: 11px 16px;
+  font-weight: 700; box-shadow: var(--shadow); max-width: 320px;
+}
+
+/* ---------- Area cetak ---------- */
+.print-area { display: none; }
+
+@media print {
+  body { padding-bottom: 0; background: #fff; }
+  body * { visibility: hidden; }
+  #print-area, #print-area * { visibility: visible; }
+  .print-area {
+    display: block; position: absolute; left: 0; top: 0; width: 100%;
+  }
+  /* Mode struk: kertas thermal 80mm */
+  .print-area.mode-receipt .receipt {
+    width: 80mm; margin: 0 auto; border: none;
+    font-size: 12px;
+  }
+  /* Mode kartu QR: grid kartu untuk dipotong */
+  .print-area.mode-qr .qr-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .print-area.mode-qr .qr-card { border: 1.5px solid #000; }
+  @page { margin: 8mm; }
+}

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>BGFAA Coffee — Pesan dari Meja</title>
+<meta name="description" content="Pesan kopi dan makanan langsung dari meja: scan QR, pilih menu, bayar QRIS, pesanan langsung masuk ke kasir." />
+<meta name="theme-color" content="#E4572E" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" type="image/png" href="./icons/icon-192.png" />
+<link rel="apple-touch-icon" href="./icons/icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+<!-- Logo tetesan (droplet) BGFAA Coffee, digambar ulang sebagai SVG -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo-droplet" viewBox="0 0 100 100">
+      <path d="M50 3 C50 3 22 40 22 62 a28 28 0 0 0 56 0 C78 40 50 3 50 3 Z"
+            fill="#E4572E" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M35 62 a15 15 0 0 0 15 15" fill="none" stroke="#FDF3E3"
+            stroke-width="4.5" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Banner mode demo / belum terhubung -->
+<div id="demo-banner" class="demo-banner hidden">
+  Mode demo lokal — aplikasi belum terhubung ke Supabase, jadi pesanan hanya
+  tersambung di browser ini saja. Isi <strong>config.js</strong> untuk menyambungkan semua perangkat.
+</div>
+
+<!-- ======================= NAVIGASI ATAS ======================= -->
+<header class="topbar">
+  <button class="brand" id="brand-home" type="button">
+    <svg class="brand-logo"><use href="#logo-droplet"/></svg>
+    <span class="brand-name" id="brand-name">BGFAA Coffee</span>
+  </button>
+  <nav class="topnav">
+    <button type="button" class="nav-btn active" data-nav="pelanggan">Pelanggan</button>
+    <button type="button" class="nav-btn" data-nav="kasir">Kasir</button>
+    <button type="button" class="nav-btn" data-nav="admin">Admin</button>
+  </nav>
+</header>
+
+<main>
+<!-- ============================================================= -->
+<!--                        AREA PELANGGAN                         -->
+<!-- ============================================================= -->
+<section id="view-pelanggan">
+
+  <!-- Langkah 1: Selamat datang -->
+  <div id="cust-welcome" class="cust-step">
+    <div class="welcome-card">
+      <svg class="welcome-logo"><use href="#logo-droplet"/></svg>
+      <p class="welcome-eyebrow">Selamat Datang di</p>
+      <h1 class="welcome-name" id="welcome-shop-name">BGFAA COFFEE</h1>
+      <p class="welcome-tagline" id="welcome-tagline">Bek peugah dro peucandu, nyoe lam kupi manteng na saka</p>
+
+      <div id="welcome-has-table" class="hidden">
+        <div class="table-chip">Kamu di <strong>Meja <span id="welcome-table-no">–</span></strong></div>
+        <button type="button" class="order-card" id="btn-pesan-disini">
+          <span class="order-card-title">Pesan di Sini</span>
+          <span class="order-card-sub">Lihat menu &amp; pesan dari mejamu</span>
+          <span class="order-card-arrow">→</span>
+        </button>
+        <div class="steps-hint">
+          <span>1. Pilih menu</span><span>2. Bayar QRIS</span><span>3. Pesanan dibuat kasir</span>
+        </div>
+        <button type="button" class="link-btn" id="btn-ganti-meja">Ganti meja</button>
+      </div>
+
+      <div id="welcome-pick-table">
+        <p class="pick-label">Pilih nomor mejamu, atau scan QR di meja:</p>
+        <div class="table-grid" id="table-grid"></div>
+        <button type="button" class="btn btn-dark btn-block" id="btn-scan-qr">📷 Scan QR Meja</button>
+        <div id="scan-area" class="scan-area hidden">
+          <video id="scan-video" playsinline muted></video>
+          <canvas id="scan-canvas" class="hidden"></canvas>
+          <p class="scan-hint" id="scan-hint">Arahkan kamera ke QR di meja…</p>
+          <button type="button" class="btn btn-ghost" id="btn-scan-stop">Tutup Kamera</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Langkah 2: Menu -->
+  <div id="cust-menu" class="cust-step hidden">
+    <div class="menu-head">
+      <div>
+        <h2>Menu <span class="menu-shop" id="menu-shop-name">BGFAA Coffee</span></h2>
+        <p class="menu-sub">Meja <strong id="menu-table-no">–</strong> · <button type="button" class="link-btn" id="btn-ganti-meja-2">ganti meja</button></p>
+      </div>
+    </div>
+    <div class="cat-tabs" id="cat-tabs"></div>
+    <div class="menu-grid" id="menu-grid"></div>
+    <div class="menu-empty hidden" id="menu-empty">Menu belum tersedia. Coba lagi sebentar lagi ya.</div>
+  </div>
+
+  <!-- Langkah 3: Pembayaran QRIS (simulasi) -->
+  <div id="cust-pay" class="cust-step hidden">
+    <div class="pay-card">
+      <span class="sim-badge">SIMULASI — bukan pembayaran sungguhan</span>
+      <h2>Bayar via QRIS</h2>
+      <p class="pay-amount" id="pay-amount">Rp0</p>
+      <p class="pay-code">Kode pesanan <strong id="pay-code">—</strong> · Meja <span id="pay-table">–</span></p>
+      <div class="qris-box">
+        <div class="qris-head"><span class="qris-logo">QRIS</span><span>SEMUA E-WALLET &amp; M-BANKING</span></div>
+        <div id="qris-canvas-wrap"></div>
+        <p class="qris-merchant" id="qris-merchant">BGFAA COFFEE</p>
+      </div>
+      <p class="pay-timer">Selesaikan dalam <strong id="pay-countdown">05:00</strong></p>
+      <button type="button" class="btn btn-primary btn-block" id="btn-sudah-bayar">Saya Sudah Bayar</button>
+      <button type="button" class="btn btn-ghost btn-block" id="btn-batal-bayar">Batalkan</button>
+      <p class="pay-note">Ini layar simulasi. Nanti tombol “Saya Sudah Bayar” digantikan
+        pengecekan otomatis dari payment gateway (Midtrans/Xendit).</p>
+    </div>
+  </div>
+
+  <!-- Langkah 4: Berhasil + struk -->
+  <div id="cust-success" class="cust-step hidden">
+    <div class="success-card">
+      <div class="success-icon">✓</div>
+      <h2>Pembayaran Berhasil!</h2>
+      <p>Pesananmu sudah masuk ke kasir dan sedang disiapkan.<br/>Tunjukkan struk ini bila ditanya kasir.</p>
+      <div class="receipt-slot" id="success-receipt"></div>
+      <button type="button" class="btn btn-primary btn-block" id="btn-pesan-lagi">Pesan Lagi</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================= -->
+<!--                     LOGIN STAF (KASIR/ADMIN)                  -->
+<!-- ============================================================= -->
+<section id="view-login" class="hidden">
+  <div class="login-card">
+    <svg class="welcome-logo small"><use href="#logo-droplet"/></svg>
+    <h2 id="login-title">Masuk Kasir</h2>
+    <p class="login-sub">Khusus staf kedai. Pelanggan tidak perlu masuk.</p>
+    <form id="login-form">
+      <label>Nama pengguna
+        <input type="text" id="login-username" autocomplete="username" required />
+      </label>
+      <label>Kata sandi
+        <input type="password" id="login-password" autocomplete="current-password" required />
+      </label>
+      <p class="form-error hidden" id="login-error"></p>
+      <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============================================================= -->
+<!--                          AREA KASIR                           -->
+<!-- ============================================================= -->
+<section id="view-kasir" class="hidden">
+  <div class="staff-bar">
+    <div>
+      <h2>Kasir — Antrean Pesanan</h2>
+      <p class="staff-sub">Masuk sebagai <strong id="kasir-user-name">—</strong></p>
+    </div>
+    <div class="staff-actions">
+      <button type="button" class="btn btn-dark" id="btn-sound-unlock">🔔 Aktifkan Suara</button>
+      <button type="button" class="btn btn-ghost" id="btn-kasir-refresh">Muat Ulang</button>
+      <button type="button" class="btn btn-ghost" id="btn-kasir-logout">Keluar</button>
+    </div>
+  </div>
+
+  <div class="order-columns">
+    <div class="order-col">
+      <h3 class="col-title col-baru">Baru — perlu dibuat <span class="col-count" id="count-baru">0</span></h3>
+      <div id="orders-baru" class="order-list"></div>
+    </div>
+    <div class="order-col">
+      <h3 class="col-title col-dibuat">Sedang dibuat <span class="col-count" id="count-dibuat">0</span></h3>
+      <div id="orders-dibuat" class="order-list"></div>
+    </div>
+    <div class="order-col">
+      <h3 class="col-title col-selesai">Selesai <span class="col-count" id="count-selesai">0</span></h3>
+      <div id="orders-selesai" class="order-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================= -->
+<!--                          AREA ADMIN                           -->
+<!-- ============================================================= -->
+<section id="view-admin" class="hidden">
+  <div class="staff-bar">
+    <div>
+      <h2>Admin — Pengaturan Kedai</h2>
+      <p class="staff-sub">Masuk sebagai <strong id="admin-user-name">—</strong></p>
+    </div>
+    <div class="staff-actions">
+      <button type="button" class="btn btn-ghost" id="btn-admin-logout">Keluar</button>
+    </div>
+  </div>
+
+  <div class="admin-tabs">
+    <button type="button" class="admin-tab active" data-atab="menu">Kelola Menu</button>
+    <button type="button" class="admin-tab" data-atab="qr">Kartu QR Meja</button>
+    <button type="button" class="admin-tab" data-atab="toko">Pengaturan Toko</button>
+    <button type="button" class="admin-tab" data-atab="akun">Akun Saya</button>
+  </div>
+
+  <!-- Kelola menu -->
+  <div class="admin-panel" id="atab-menu">
+    <form id="menu-form" class="menu-form">
+      <input type="hidden" id="mf-id" />
+      <label>Nama menu<input type="text" id="mf-name" required placeholder="cth: Kopi Sanger" /></label>
+      <label>Kategori
+        <select id="mf-category">
+          <option>Kopi</option><option>Non-Kopi</option><option>Makanan</option><option>Cemilan</option>
+        </select>
+      </label>
+      <label>Harga (Rp)<input type="number" id="mf-price" min="0" step="500" required placeholder="15000" /></label>
+      <label class="mf-desc">Deskripsi<input type="text" id="mf-desc" placeholder="Deskripsi singkat" /></label>
+      <button type="submit" class="btn btn-primary" id="mf-submit">+ Tambah Menu</button>
+      <button type="button" class="btn btn-ghost hidden" id="mf-cancel">Batal Ubah</button>
+    </form>
+    <div id="admin-menu-list" class="admin-menu-list"></div>
+  </div>
+
+  <!-- Kartu QR meja -->
+  <div class="admin-panel hidden" id="atab-qr">
+    <p class="panel-note">Masukkan alamat (URL) tempat aplikasi ini dipasang, lalu buat kartu QR
+      untuk Meja 1–12. Cetak halaman ini, potong kartunya, tempel di meja.</p>
+    <div class="qr-gen-row">
+      <input type="url" id="qr-base-url" placeholder="https://bgfaa-coffee.vercel.app" />
+      <button type="button" class="btn btn-primary" id="btn-gen-qr">Buat Kartu QR</button>
+      <button type="button" class="btn btn-dark" id="btn-print-qr">🖨 Cetak Kartu</button>
+    </div>
+    <div id="qr-cards" class="qr-cards"></div>
+  </div>
+
+  <!-- Pengaturan toko -->
+  <div class="admin-panel hidden" id="atab-toko">
+    <form id="settings-form" class="settings-form">
+      <label>Nama kedai<input type="text" id="sf-name" required /></label>
+      <label>Tagline<input type="text" id="sf-tagline" /></label>
+      <button type="submit" class="btn btn-primary">Simpan Pengaturan</button>
+      <p class="form-ok hidden" id="settings-ok">Tersimpan ✓</p>
+    </form>
+  </div>
+
+  <!-- Akun -->
+  <div class="admin-panel hidden" id="atab-akun">
+    <form id="password-form" class="settings-form">
+      <label>Kata sandi lama<input type="password" id="pf-old" required /></label>
+      <label>Kata sandi baru<input type="password" id="pf-new" required minlength="6" /></label>
+      <button type="submit" class="btn btn-primary">Ganti Kata Sandi</button>
+      <p class="form-error hidden" id="pf-error"></p>
+      <p class="form-ok hidden" id="pf-ok">Kata sandi diganti ✓</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ==================== BAR KERANJANG (PELANGGANG) ==================== -->
+<button type="button" id="cart-bar" class="cart-bar hidden">
+  <span id="cart-bar-info">0 item</span>
+  <span id="cart-bar-total">Rp0</span>
+  <span class="cart-bar-cta">Lihat Keranjang →</span>
+</button>
+
+<!-- ==================== MODAL KERANJANG ==================== -->
+<div id="cart-modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Keranjang — Meja <span id="cart-table-no">–</span></h3>
+      <button type="button" class="modal-close" data-close-cart>✕</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <label class="cust-name-label">Nama kamu (opsional, untuk panggilan kasir)
+      <input type="text" id="cust-name" placeholder="cth: Fadhil" />
+    </label>
+    <div class="cart-total-row"><span>Total</span><strong id="cart-total">Rp0</strong></div>
+    <button type="button" class="btn btn-primary btn-block" id="btn-checkout">Bayar via QRIS</button>
+  </div>
+</div>
+
+<!-- ==================== MODAL STRUK (KASIR) ==================== -->
+<div id="receipt-modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Struk Pesanan</h3>
+      <button type="button" class="modal-close" data-close-receipt>✕</button>
+    </div>
+    <div class="receipt-slot" id="kasir-receipt"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" id="btn-print-receipt">🖨 Cetak Struk</button>
+      <button type="button" class="btn btn-ghost" id="btn-download-receipt">Unduh Struk</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== POP-UP PESANAN BARU (KASIR) ==================== -->
+<div id="new-order-popup" class="new-order-popup hidden" role="alert">
+  <div class="nop-head">🔔 PESANAN BARU MASUK!</div>
+  <div class="nop-body" id="nop-body">Meja – · Rp0</div>
+  <button type="button" class="btn btn-primary btn-block" id="btn-nop-ok">Siap, Saya Lihat</button>
+</div>
+<div id="toast-stack" class="toast-stack"></div>
+
+<!-- Area khusus cetak: hanya struk / kartu QR yang tercetak -->
+<div id="print-area" class="print-area"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+<script src="./config.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
